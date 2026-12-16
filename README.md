@@ -42,9 +42,20 @@ El **editor de resultados** de la página permite probar escenarios hipotéticos
 3. En *Settings → Actions → General → Workflow permissions*, elegí *Read and write permissions* para que el workflow pueda hacer commit del respaldo.
 4. Ejecutá el workflow una vez a mano desde la pestaña Actions para comprobar que funciona.
 
+### Antes de cada commit
+
+Si cambiaste algo en `css/` o `js/`, ejecutá:
+
+```bash
+python3 scripts/bump-version.py
+```
+
+Eso le pone una versión nueva a los enlaces de `index.html`, así los navegadores no mezclan archivos viejos con nuevos (GitHub Pages los guarda en caché 10 minutos).
+
 ## Limitaciones de los datos
 
-- Los puntos 2025–26 del Mundial de Clubes se tomaron de notas de prensa, no de una tabla oficial de la CONMEBOL. Las filas que vienen de notas más antiguas llevan un punto naranja.
+- Los puntos 2025 y 2026 del Mundial de Clubes se calcularon con los resultados de ESPN (`js/data-cwc-history.js`), no son una tabla oficial de la CONMEBOL. Las filas cuyo total difiere del publicado por la prensa llevan un punto naranja.
+- Los clasificados a la Libertadores 2027 (`js/data-lib2027.js`) se actualizan a mano.
 - El ranking oficial de la CONMEBOL se publica como imagen o PDF, por eso faltan muchos totales (`null`).
 - Los valores de la Sudamericana en `data-conmebol.js` son provisorios.
 - La proyección no aplica la depreciación anual del 10%.
