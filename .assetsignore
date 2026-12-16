@@ -1,0 +1,7 @@
+# Archivos del repositorio que no deben publicarse en Cloudflare
+.assetsignore
+.gitignore
+.nojekyll
+.github
+README.md
+scripts
