@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings CONMEBOL en vivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <div>
+          <h1>Rankings CONMEBOL en vivo</h1>
+          <p class="sub">Carrera al Mundial de Clubes 2029 · Ranking de Clubes CONMEBOL</p>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="cwc" role="tab">Mundial de Clubes 2029</button>
+        <button class="tab" data-tab="conmebol" role="tab">Ranking CONMEBOL</button>
+      </nav>
+    </div>
+    <div class="livebar"><div class="wrap" id="livebar">Conectando…</div></div>
+  </header>
+
+  <main class="wrap">
+    <section id="cwc" class="panel active">
+      <div class="ticker" id="ticker-cwc"></div>
+      <div class="cards" id="cwc-cards"></div>
+
+      <div class="toolbar">
+        <input type="search" id="cwc-search" placeholder="Buscar club…">
+        <select id="cwc-country"><option value="">Todos los países</option></select>
+        <label class="chk"><input type="checkbox" id="cwc-alive"> Solo clubes que siguen en carrera en la Libertadores 2027</label>
+        <span class="spacer"></span>
+        <button class="btn" data-open-sim>Editor de resultados / simulador</button>
+      </div>
+      <div id="sim-banner-cwc" class="sim-banner" hidden></div>
+
+      <div class="table-wrap">
+        <table class="rank" id="cwc-table">
+          <thead>
+            <tr>
+              <th data-sort="rank" class="num">#</th>
+              <th class="num" title="Puestos ganados desde el inicio de la temporada 2027">±</th>
+              <th data-sort="name">Club</th>
+              <th data-sort="country">País</th>
+              <th data-sort="total" class="num">Puntos</th>
+              <th data-sort="base" class="num" title="Libertadores 2025 + 2026">2025–26</th>
+              <th data-sort="cur" class="num" title="Libertadores 2027">2027</th>
+              <th>Libertadores 2027</th>
+              <th data-sort="max" class="num" title="Máximo alcanzable al terminar la Libertadores 2027">Máx.</th>
+              <th data-sort="gap" class="num" title="Puntos de diferencia con el último cupo por ranking">Dif.</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="info">
+        <summary>Cómo funciona este ranking</summary>
+        <ul>
+          <li>La CONMEBOL tiene <b>6 cupos</b> en el Mundial de Clubes 2029: los <b>4 campeones de la Libertadores</b> de 2025 a 2028, más <b>2 cupos por este ranking</b>.</li>
+          <li>Solo cuenta la Copa Libertadores, desde la fase de grupos: <b>3 pts</b> por jugar la fase de grupos, <b>3 pts</b> por victoria, <b>1 pt</b> por empate y <b>3 pts</b> por cada fase superada. La Sudamericana no suma.</li>
+          <li>Los campeones clasifican directamente y quedan fuera de los cupos por ranking. Un país puede tener como máximo <b>2 clubes</b>, salvo que más de sus clubes sean campeones. Por eso hoy los clubes brasileños están <i>bloqueados</i>: Flamengo y Palmeiras son campeones brasileños.</li>
+          <li>Los resultados de 2027 se actualizan automáticamente con datos en vivo. Un partido en juego cuenta como si el marcador actual fuera el final (filas marcadas EN VIVO).</li>
+          <li>Los puntos de 2025–26 no son oficiales y se tomaron de la prensa (ver fuentes). Las filas marcadas con <span class="stale">●</span> vienen de una nota más antigua.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="conmebol" class="panel">
+      <div class="ticker" id="ticker-cm"></div>
+      <div class="cards" id="conmebol-cards"></div>
+
+      <div class="toolbar">
+        <input type="search" id="cm-search" placeholder="Buscar club…">
+        <select id="cm-country"><option value="">Todos los países</option></select>
+        <span class="spacer"></span>
+        <button class="btn" data-open-sim>Editor de resultados / simulador</button>
+      </div>
+      <div id="sim-banner-cm" class="sim-banner" hidden></div>
+
+      <div class="table-wrap">
+        <table class="rank" id="cm-table">
+          <thead>
+            <tr>
+              <th data-sort="rank" class="num">#</th>
+              <th class="num" title="Cambio respecto de la edición de diciembre de 2025">±</th>
+              <th data-sort="name">Club</th>
+              <th data-sort="country">País</th>
+              <th data-sort="pts" class="num">Pts oficiales</th>
+              <th data-sort="est" class="num" title="Puntos estimados por los resultados de 2027">2027 (est.)</th>
+              <th data-sort="projected" class="num">Proyectado</th>
+              <th class="num" title="Movimiento proyectado entre los clubes con total conocido">± proy.</th>
+              <th>Campaña 2027</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="info">
+        <summary>Cómo funciona este ranking</summary>
+        <ul>
+          <li>El ranking oficial suma tres partes: el <b>rendimiento de los últimos 10 años</b> en la Libertadores y la Sudamericana, que pierde un 10% de su valor por cada año de antigüedad; un <b>coeficiente histórico</b> de los años anteriores; y un <b>bonus para los campeones de liga</b> (50 pts).</li>
+          <li>Define los bombos de los sorteos de la Libertadores y la Sudamericana. Las filas verdes son el top 8 (aproximadamente el bombo 1 de la Libertadores).</li>
+          <li><b>Proyectado</b> = puntos oficiales + puntos estimados de 2027. <b>No</b> aplica la depreciación anual, así que es solo una referencia aproximada. Los valores por fase de 2027 están en <code>js/data-conmebol.js</code>, y los de la Sudamericana son provisorios.</li>
+          <li>La tabla oficial completa solo se publica como imagen o PDF, por eso los totales sin una fuente de texto pública aparecen como <b>—</b>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="foot" id="sources"></footer>
+  </main>
+
+  <!-- Simulador -->
+  <aside id="sim" class="drawer" hidden>
+    <div class="drawer-head">
+      <h2>Editor de resultados</h2>
+      <button class="x" id="sim-close" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted">Modificá resultados y mirá cómo cambian los dos rankings al instante. El editor parte de los datos en vivo actuales. Los cambios se guardan solo en este navegador y reemplazan los datos en vivo hasta que restablezcas.</p>
+    <form id="sim-form" class="sim-form">
+      <label>Club <select name="club" required></select></label>
+      <label>Competición
+        <select name="comp"><option value="LIB">Libertadores</option><option value="SUD">Sudamericana</option></select>
+      </label>
+      <label>Fase alcanzada
+        <select name="stage">
+          <option value="G">Fase de grupos</option><option value="R16">Octavos de final</option>
+          <option value="QF">Cuartos de final</option><option value="SF">Semifinales</option>
+          <option value="F">Final</option><option value="W">Campeón</option>
+        </select>
+      </label>
+      <div class="row3">
+        <label>G <input type="number" name="w" min="0" max="13" value="0" title="Ganados"></label>
+        <label>E <input type="number" name="d" min="0" max="13" value="0" title="Empatados"></label>
+        <label>P <input type="number" name="l" min="0" max="13" value="0" title="Perdidos"></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="out"> Eliminado</label>
+      <label>Partido en vivo (opcional) <input type="text" name="live" placeholder="vs Boca 1-0 (67')"></label>
+      <button class="btn primary" type="submit">Guardar resultado</button>
+    </form>
+    <h3>Registros</h3>
+    <ul id="sim-list" class="sim-list"></ul>
+    <div class="drawer-foot">
+      <button class="btn" id="sim-random">Fase de grupos al azar</button>
+      <button class="btn danger" id="sim-reset">Volver a los datos oficiales</button>
+    </div>
+  </aside>
+
+  <script src="js/data-clubs.js"></script>
+  <script src="js/data-cwc.js"></script>
+  <script src="js/data-conmebol.js"></script>
+  <script src="js/results-2027.js"></script>
+  <script src="js/data-espn.js"></script>
+  <script src="js/espn-feed.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
