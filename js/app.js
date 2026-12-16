@@ -110,8 +110,8 @@
         ? `<span class="stale" title="La prensa publicó ${r.press} pts para 2025–26 (${esc(src.label)}). Acá: ${r.base}, calculado con los resultados de ESPN.">●</span>` : "";
       const yearCell = (y) => {
         const h = r.years[y];
-        if (!h) return `<td class="num"><span class="zero">—</span></td>`;
-        return `<td class="num" title="${STAGE_LABEL[h.stage]} · ${h.w}-${h.d}-${h.l}">${h.pts}${h.stage === "W" ? " 🏆" : ""}</td>`;
+        if (!h) return `<td class="ctr"><span class="zero">—</span></td>`;
+        return `<td class="ctr" title="${STAGE_LABEL[h.stage]} · ${h.w}-${h.d}-${h.l}"><span class="pt">${h.pts}${h.stage === "W" ? `<span class="trophy">🏆</span>` : ""}</span></td>`;
       };
       let status;
       if (r.status === "champion") status = `<span class="badge champion">Campeón ${r.champYear}</span>`;
@@ -125,11 +125,11 @@
         <td class="num">${move(r.move)}</td>
         <td class="club">${clubCell(r.club, r.name)}${stale}${r.note ? `<span class="note" title="${esc(r.note)}">ⓘ</span>` : ""}</td>
         <td>${ctry(r.country)}</td>
-        <td class="num pts">${r.total}</td>
-        <td class="num maxcol">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
+        <td class="ctr pts">${r.total}</td>
+        <td class="ctr maxcol">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         ${yearCell(2025)}
         ${yearCell(2026)}
-        <td class="num">${r.cur ? `<span class="plus">+${r.cur}</span>` : ["no", "prelimOut"].includes(r.libState) ? `<span class="zero" title="No juega la Libertadores 2027">—</span>` : `<span class="zero">0</span>`}</td>
+        <td class="ctr">${r.cur ? `<span class="plus">+${r.cur}</span>` : ["no", "prelimOut"].includes(r.libState) ? `<span class="zero" title="No juega la Libertadores 2027">—</span>` : `<span class="zero">0</span>`}</td>
         <td>${libCell(r)}</td>
         <td class="num">${r.gap != null ? (r.gap > 0 ? "−" + r.gap : r.gap === 0 ? "empate" : "+" + -r.gap) : ""}</td>
         <td>${status}</td>

@@ -186,3 +186,8 @@ code { background: #eef1f5; padding: 1px 4px; border-radius: 3px; font-size: 12p
 .lq-dot.lq-green { background: #2ea44f; }
 .ticker .flag, .sim-list .flag { width: 22px; height: 15px; }
 .rank td.maxcol { color: #1f4fb5; font-weight: 600; }
+
+/* Centered points columns; the trophy hangs to the right so numbers stay centered */
+.rank th.ctr, .rank td.ctr { text-align: center; }
+.rank .pt { position: relative; }
+.rank .trophy { position: absolute; left: 100%; margin-left: 3px; top: -1px; font-size: 12px; }
