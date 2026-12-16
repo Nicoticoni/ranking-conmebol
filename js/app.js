@@ -73,7 +73,7 @@
   // ---------- Club World Cup 2029 ----------
   function renderCwc() {
     const cfg = window.CWC_CONFIG;
-    const res = computeCwc(cfg, window.CWC_BASE, results(), CLUBS);
+    const res = computeCwc(cfg, window.CWC_HISTORY, window.CWC_PRESS, results(), CLUBS);
 
     // Cards
     const champCards = cfg.cycle.map((y) => {
@@ -91,10 +91,7 @@
         ? `<div class="card slot"><div class="lbl">Cupo por ranking ${i + 1}</div><div class="val">${logo(r.club, "lg")}${esc(r.name)} ${ctry(r.country)}</div><div class="meta">${r.total} pts${r.maxExtra ? ` · máx. ${r.max}` : ""}</div></div>`
         : `<div class="card slot tbd"><div class="lbl">Cupo por ranking ${i + 1}</div><div class="val">—</div></div>`);
     }
-    const n = res.nextInLine;
-    const nextCard = n ? `<div class="card next"><div class="lbl">Primer club afuera</div><div class="val">${logo(n.club, "lg")}${esc(n.name)} ${ctry(n.country)}</div>
-      <div class="meta">${n.total} pts · a ${n.gap} del cupo</div></div>` : "";
-    $("#cwc-cards").innerHTML = champCards.join("") + slotCards.join("") + nextCard;
+    $("#cwc-cards").innerHTML = champCards.join("") + slotCards.join("");
 
     // Filters
     const q = $("#cwc-search").value.trim().toLowerCase();
@@ -109,7 +106,13 @@
     const byRank = state.cwcSort.key === "rank" && state.cwcSort.asc;
     $("#cwc-table tbody").innerHTML = rows.map((r) => {
       const src = window.CWC_SOURCES[r.src];
-      const stale = r.src && r.src !== "r3" ? `<span class="stale" title="Puntos según ${esc(src.label)}">●</span>` : "";
+      const stale = r.press != null && r.press !== r.base
+        ? `<span class="stale" title="La prensa publicó ${r.press} pts para 2025–26 (${esc(src.label)}). Acá: ${r.base}, calculado con los resultados de ESPN.">●</span>` : "";
+      const yearCell = (y) => {
+        const h = r.years[y];
+        if (!h) return `<td class="num"><span class="zero">—</span></td>`;
+        return `<td class="num" title="${STAGE_LABEL[h.stage]} · ${h.w}-${h.d}-${h.l}">${h.pts}${h.stage === "W" ? " 🏆" : ""}</td>`;
+      };
       let status;
       if (r.status === "champion") status = `<span class="badge champion">Campeón ${r.champYear}</span>`;
       else if (r.status === "slot") status = `<span class="badge slot">Cupo por ranking</span>`;
@@ -123,14 +126,15 @@
         <td class="club">${clubCell(r.club, r.name)}${stale}${r.note ? `<span class="note" title="${esc(r.note)}">ⓘ</span>` : ""}</td>
         <td>${ctry(r.country)}</td>
         <td class="num pts">${r.total}</td>
-        <td class="num">${r.base}</td>
+        ${yearCell(2025)}
+        ${yearCell(2026)}
         <td class="num">${r.cur ? `<span class="plus">+${r.cur}</span>` : `<span class="zero">0</span>`}</td>
         <td>${campaign(r.entry)}</td>
         <td class="num">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         <td class="num">${r.gap != null ? (r.gap > 0 ? "−" + r.gap : r.gap === 0 ? "empate" : "+" + -r.gap) : ""}</td>
         <td>${status}</td>
       </tr>`;
-    }).join("") || `<tr><td colspan="11" class="muted">Ningún club coincide con los filtros.</td></tr>`;
+    }).join("") || `<tr><td colspan="12" class="muted">Ningún club coincide con los filtros.</td></tr>`;
   }
 
   // ---------- CONMEBOL ranking ----------
@@ -237,7 +241,7 @@
     // Random group stage for the clubs with ranking points (demo / what-if)
     $("#sim-random").addEventListener("click", () => {
       const skip = new Set(["estudiantes", "racing"]);
-      const pool = window.CWC_BASE.map((b) => b.club).filter((c) => !skip.has(c)).slice(0, 32);
+      const pool = [...new Set(Object.values(window.CWC_HISTORY).flatMap((y) => Object.keys(y)))].filter((c) => !skip.has(c) && CLUBS[c]).slice(0, 32);
       const list = pool.map((club) => {
         let w = 0, d = 0, l = 0;
         for (let k = 0; k < 6; k++) { const x = Math.random(); if (x < 0.42) w++; else if (x < 0.68) d++; else l++; }
@@ -254,7 +258,7 @@
     $("#sources").innerHTML = `
       <b>Fuentes.</b> Seguimiento no oficial armado con notas de prensa. Verificá las publicaciones oficiales de la CONMEBOL antes de tomarlo como definitivo.
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:6px">
-        <div>Ranking al Mundial de Clubes 2029:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
+        <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales publicados por la prensa, para comparar:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
         <div>Ranking de Clubes CONMEBOL:<ul>${Object.values(window.CONMEBOL_SOURCES).map(li).join("")}</ul></div>
       </div>
       Resultados en vivo: marcador público de ESPN (no oficial). Copia de respaldo guardada por GitHub Actions en <code>data/results.json</code>.`;
@@ -278,7 +282,7 @@
     }));
     if (location.hash === "#conmebol") $('.tab[data-tab="conmebol"]').click();
 
-    fillCountries($("#cwc-country"), window.CWC_BASE.map((b) => CLUBS[b.club].country));
+    fillCountries($("#cwc-country"), Object.values(window.CWC_HISTORY).flatMap((y) => Object.keys(y)).filter((c) => CLUBS[c]).map((c) => CLUBS[c].country));
     fillCountries($("#cm-country"), window.CONMEBOL_RANKING.map((r) => CLUBS[r.club].country));
     ["#cwc-search", "#cwc-country", "#cwc-alive"].forEach((s) => $(s).addEventListener("input", renderCwc));
     ["#cm-search", "#cm-country"].forEach((s) => $(s).addEventListener("input", renderConmebol));

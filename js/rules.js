@@ -30,14 +30,22 @@
     });
   }
 
-  function computeCwc(cfg, base, results, clubs) {
+  function computeCwc(cfg, history, press, results, clubs) {
     const P = cfg.points;
     const byClub = new Map();
     const ensure = (id) => {
-      if (!byClub.has(id)) byClub.set(id, { club: id, base: 0, src: null, note: null, cur: 0, maxExtra: 0, entry: null });
+      if (!byClub.has(id)) byClub.set(id, { club: id, base: 0, years: {}, press: null, src: null, note: null, cur: 0, maxExtra: 0, entry: null });
       return byClub.get(id);
     };
-    base.forEach((b) => Object.assign(ensure(b.club), { base: b.pts, src: b.src, note: b.note || null }));
+    Object.entries(history).forEach(([y, rows]) => Object.entries(rows).forEach(([club, h]) => {
+      const r = ensure(club);
+      r.years[y] = h; r["y" + y] = h.pts; r.base += h.pts;
+    }));
+    press.forEach((p) => {
+      const r = byClub.get(p.club);
+      if (!r) return;
+      r.press = p.pts; r.src = p.src; r.note = p.note || null;
+    });
     results.filter((e) => e.comp === "LIB").forEach((e) => {
       const r = ensure(e.club);
       r.entry = e;

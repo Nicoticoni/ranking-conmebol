@@ -1,8 +1,9 @@
 // CONMEBOL ranking pathway to the FIFA Club World Cup 2029.
 // Cycle: Copa Libertadores 2025, 2026, 2027, 2028 (group stage onwards).
 //
-// `base` = accumulated points from Libertadores 2025 + 2026 (unofficial, compiled from press).
-// Each entry records its source so stale rows are visible in the UI.
+// Points per year come from js/data-cwc-history.js (calculated from ESPN results).
+// CWC_PRESS keeps the 2025+2026 totals published by the press, shown for comparison
+// where they differ, plus per-club notes.
 window.CWC_SOURCES = {
   r3:  { label: "Rosario3, 28-nov-2026 (tras la final)", url: "https://www.rosario3.com/deportes/como-quedo-la-carrera-por-la-clasificacion-al-mundial-de-clubes-2029-tras-la-final-de-la-libertadores-20261128-0034.html" },
   eu:  { label: "El Universo, 28-nov-2026 (previo a la final)", url: "https://www.eluniverso.com/deportes/futbol/asi-esta-la-clasificacion-de-la-conmebol-para-el-proximo-mundial-de-clubes-despues-de-la-final-de-la-copa-libertadores-2026-ganada-por-palmeiras-nota/" },
@@ -20,7 +21,7 @@ window.CWC_CONFIG = {
   champions: { 2025: "flamengo", 2026: "palmeiras" },
 };
 
-window.CWC_BASE = [
+window.CWC_PRESS = [
   { club: "palmeiras",   pts: 82, src: "r3" },
   { club: "flamengo",    pts: 80, src: "r3" },
   { club: "estudiantes", pts: 62, src: "r3", note: "Juega la Sudamericana 2027: no suma puntos ese año" },
