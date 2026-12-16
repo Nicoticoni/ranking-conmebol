@@ -43,6 +43,7 @@
     }));
     // Clubs qualified for the current Libertadores appear even with no points yet
     Object.keys((lib && lib.qualified) || {}).forEach((c) => ensure(c));
+    Object.keys((lib && lib.pending) || {}).forEach((c) => ensure(c));
     press.forEach((p) => {
       const r = byClub.get(p.club);
       if (!r) return;
@@ -75,7 +76,8 @@
       r.libEntryStage = q || null;
       if (r.entry) r.libState = r.entry.out ? "elim" : "in";
       else if (q) r.libState = libStarted && q !== "G" ? "prelimOut" : "q";
-      else r.libState = lib && lib.pendingCountries.includes(r.country) ? "tbd" : "no";
+      else r.libState = lib && lib.pending && lib.pending[r.club] ? "tbd" : "no";
+      if (r.libState === "tbd") r.libEntryStage = lib.pending[r.club];
       if (r.libState === "q" || r.libState === "tbd") {
         // Not started yet: best case is the title from the group stage on
         r.maxExtra = P.participation + 13 * P.win + 5 * P.advance;

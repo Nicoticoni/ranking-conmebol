@@ -1,11 +1,15 @@
 // Clubs qualified for the 2027 Copa Libertadores (source: Wikipedia, checked 16-dic-2026).
 // Stage of entry: "G" = fase de grupos, "S2" = fase 2, "S1" = fase 1, "?" = qualified, stage not decided.
-// Clubs from `pendingCountries` that are not listed are shown as "a definir" (berths still open).
+// `pending` = clubs that can still get a berth (shown in yellow, "a definir"), with the stage they would enter.
 // Once the 2027 group stage starts, the live feed decides: clubs in the group stage are green,
 // preliminary-round clubs that did not get there turn red.
 window.LIB_2027 = {
   source: { label: "Wikipedia: Copa Libertadores 2027", url: "https://en.wikipedia.org/wiki/2027_Copa_Libertadores" },
-  pendingCountries: ["COL"], // Colombia 2 and Colombia 4 still open (Santa Fe takes one of them)
+  // Colombia 2 = Finalización 2026 champion (final Santa Fe vs Bucaramanga, 2nd leg 16-dic-2026).
+  //   Bucaramanga champion -> Colombia 2 Bucaramanga (G), Colombia 4 Santa Fe (S2)
+  //   Santa Fe champion    -> Colombia 2 Santa Fe (G),    Colombia 4 América de Cali (S2)
+  // After the final: move the winners into `qualified` (set Santa Fe's stage) and empty `pending`.
+  pending: { bucaramanga: "G", "espn-8109": "S2" },
   qualified: {
     // Argentina
     belgrano: "G", river: "G", platense: "G", central: "G", argentinos: "G", indriv: "S2", boca: "G",
