@@ -73,7 +73,7 @@
   // ---------- Club World Cup 2029 ----------
   function renderCwc() {
     const cfg = window.CWC_CONFIG;
-    const res = computeCwc(cfg, window.CWC_HISTORY, window.CWC_PRESS, results(), CLUBS);
+    const res = computeCwc(cfg, window.CWC_HISTORY, window.CWC_PRESS, results(), CLUBS, window.LIB_2027);
 
     // Cards
     const champCards = cfg.cycle.map((y) => {
@@ -98,7 +98,7 @@
     const cf = $("#cwc-country").value;
     const aliveOnly = $("#cwc-alive").checked;
     let rows = res.rows.filter((r) =>
-      (!q || r.name.toLowerCase().includes(q)) && (!cf || r.country === cf) && (!aliveOnly || (r.entry && !r.entry.out)));
+      (!q || r.name.toLowerCase().includes(q)) && (!cf || r.country === cf) && (!aliveOnly || r.libState === "in" || r.libState === "q"));
     rows = sortRows(rows, state.cwcSort);
     markSorted($("#cwc-table"), state.cwcSort);
 
@@ -129,12 +129,26 @@
         ${yearCell(2025)}
         ${yearCell(2026)}
         <td class="num">${r.cur ? `<span class="plus">+${r.cur}</span>` : `<span class="zero">0</span>`}</td>
-        <td>${campaign(r.entry)}</td>
+        <td>${libCell(r)}</td>
         <td class="num">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         <td class="num">${r.gap != null ? (r.gap > 0 ? "−" + r.gap : r.gap === 0 ? "empate" : "+" + -r.gap) : ""}</td>
         <td>${status}</td>
       </tr>`;
     }).join("") || `<tr><td colspan="12" class="muted">Ningún club coincide con los filtros.</td></tr>`;
+  }
+
+  // Libertadores 2027 column: green = qualified, red = not qualified, yellow = not decided yet
+  const ENTRY = { G: "Fase de grupos", S2: "Fase 2 (previa)", S1: "Fase 1 (previa)", "?": "Clasificado (fase a definir)" };
+  function libCell(r) {
+    const pill = (color, text, title = "") => `<span class="lq lq-${color}"${title ? ` title="${esc(title)}"` : ""}>${esc(text)}</span>`;
+    switch (r.libState) {
+      case "in":
+      case "elim": return `<span class="lq-dot lq-green" title="Clasificado"></span>${campaign(r.entry)}`;
+      case "q": return pill("green", ENTRY[r.libEntryStage] || "Clasificado", "Clasificado a la Libertadores 2027");
+      case "prelimOut": return pill("red", "Eliminado en fase previa");
+      case "tbd": return pill("yellow", "A definir", "Todavía hay cupos de su país sin definir");
+      default: return pill("red", "No clasificado");
+    }
   }
 
   // ---------- CONMEBOL ranking ----------
@@ -261,6 +275,7 @@
         <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales publicados por la prensa, para comparar:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
         <div>Ranking de Clubes CONMEBOL:<ul>${Object.values(window.CONMEBOL_SOURCES).map(li).join("")}</ul></div>
       </div>
+      Clasificados a la Libertadores 2027: <a href="${window.LIB_2027.source.url}" target="_blank" rel="noopener">${esc(window.LIB_2027.source.label)}</a>.
       Resultados en vivo: marcador público de ESPN (no oficial). Copia de respaldo guardada por GitHub Actions en <code>data/results.json</code>.`;
   }
 

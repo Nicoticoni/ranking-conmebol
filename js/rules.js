@@ -30,7 +30,7 @@
     });
   }
 
-  function computeCwc(cfg, history, press, results, clubs) {
+  function computeCwc(cfg, history, press, results, clubs, lib) {
     const P = cfg.points;
     const byClub = new Map();
     const ensure = (id) => {
@@ -41,6 +41,8 @@
       const r = ensure(club);
       r.years[y] = h; r["y" + y] = h.pts; r.base += h.pts;
     }));
+    // Clubs qualified for the current Libertadores appear even with no points yet
+    Object.keys((lib && lib.qualified) || {}).forEach((c) => ensure(c));
     press.forEach((p) => {
       const r = byClub.get(p.club);
       if (!r) return;
@@ -67,6 +69,18 @@
       r.total = r.base + r.cur;
       r.max = r.total + r.maxExtra;
       r.champYear = champYear[r.club] || null;
+      // Current Libertadores: in | elim | q (qualified, not started) | prelimOut | tbd | no
+      const q = lib && lib.qualified[r.club];
+      const libStarted = results.some((e) => e.comp === "LIB");
+      r.libEntryStage = q || null;
+      if (r.entry) r.libState = r.entry.out ? "elim" : "in";
+      else if (q) r.libState = libStarted && q !== "G" ? "prelimOut" : "q";
+      else r.libState = lib && lib.pendingCountries.includes(r.country) ? "tbd" : "no";
+      if (r.libState === "q" || r.libState === "tbd") {
+        // Not started yet: best case is the title from the group stage on
+        r.maxExtra = P.participation + 13 * P.win + 5 * P.advance;
+        r.max = r.total + r.maxExtra;
+      }
     });
 
     const sortFn = (k) => (a, b) => b[k] - a[k] || a.name.localeCompare(b.name);
@@ -101,7 +115,7 @@
     const cutoff = slotHolders.length ? slotHolders[slotHolders.length - 1].total : 0;
     rows.forEach((r) => {
       r.gap = r.status === "out" || r.status === "blocked" ? cutoff - r.total : null;
-      r.canCatch = r.status === "out" && r.max >= cutoff && r.entry && !r.entry.out;
+      r.canCatch = r.status === "out" && r.max >= cutoff && ["in", "q", "tbd"].includes(r.libState);
     });
 
     const nextInLine = rows.find((r) => r.status === "out");

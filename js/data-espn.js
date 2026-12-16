@@ -124,4 +124,7 @@ window.ESPN_TEAMS = {
   "3457": { name: "Vitória", country: "BRA" },
   "21": { name: "Vélez Sarsfield", country: "ARG", club: "velez" },
   "7427": { name: "Ñublense", country: "CHI" },
+  "3458": { name: "Athletico Paranaense", country: "BRA" },
+  "6051": { name: "Real Potosí", country: "BOL" },
+  "10318": { name: "Sport Huancayo", country: "PER" },
 };
