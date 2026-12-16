@@ -269,7 +269,8 @@
   function renderSources() {
     const li = (s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`;
     $("#sources").innerHTML = `
-      <b>Fuentes.</b> Seguimiento no oficial armado con notas de prensa. Verificá las publicaciones oficiales de la CONMEBOL antes de tomarlo como definitivo.
+      <p class="disclaimer"><b>Sitio no oficial.</b> Ranking Sudamericano es un proyecto independiente de aficionados y no está afiliado, respaldado ni patrocinado por la CONMEBOL, la FIFA ni ningún club. Los nombres de competiciones, clubes y sus escudos pertenecen a sus respectivos dueños y se usan solo para identificarlos. Los datos pueden contener errores: verificá las publicaciones oficiales antes de tomarlos como definitivos.</p>
+      <b>Fuentes.</b>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:6px">
         <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales publicados por la prensa, para comparar:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
         <div>Ranking de Clubes CONMEBOL:<ul>${Object.values(window.CONMEBOL_SOURCES).map(li).join("")}</ul></div>

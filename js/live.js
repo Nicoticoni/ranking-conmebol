@@ -24,7 +24,10 @@
 
   async function loadBackup() {
     try {
-      const res = await fetch(`data/results.json?t=${Date.now()}`, { cache: "no-store" });
+      // Read the backup straight from GitHub so new backups don't need a site redeploy;
+      // fall back to the copy deployed with the site.
+      let res = await fetch(`https://raw.githubusercontent.com/Nicoticoni/ranking-conmebol/main/data/results.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null);
+      if (!res || !res.ok) res = await fetch(`data/results.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return;
       const snap = await res.json();
       if (snap.season !== season) return;

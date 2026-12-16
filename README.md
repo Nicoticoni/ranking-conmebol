@@ -1,4 +1,6 @@
-# Rankings CONMEBOL en vivo
+# Ranking Sudamericano
+
+Sitio no oficial, independiente y no afiliado a la CONMEBOL, la FIFA ni a ningún club.
 
 Un seguimiento estático, al estilo de live-tennis.eu, de:
 

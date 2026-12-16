@@ -191,3 +191,4 @@ code { background: #eef1f5; padding: 1px 4px; border-radius: 3px; font-size: 12p
 .rank th.ctr, .rank td.ctr { text-align: center; }
 .rank .pt { position: relative; }
 .rank .trophy { position: absolute; left: 100%; margin-left: 3px; top: -1px; font-size: 12px; }
+.foot .disclaimer { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; color: #4a5768; }
