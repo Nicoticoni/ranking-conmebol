@@ -1,9 +1,811 @@
 {
- "season": 2027,
+ "season": 2026,
  "source": "espn",
- "fetchedAt": "2026-12-16T07:14:13.071Z",
- "entries": [],
- "ticker": [],
+ "fetchedAt": "2026-12-16T07:24:03.706Z",
+ "entries": [
+  {
+   "club": "alwaysready",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 1,
+   "d": 0,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "barcelona",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 1,
+   "d": 0,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "boca",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 2,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "bolivar",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 1,
+   "d": 2,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "central",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 4,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "cerro",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 4,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "coquimbo",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 3,
+   "d": 3,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "corinthians",
+   "comp": "LIB",
+   "stage": "QF",
+   "w": 4,
+   "d": 4,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "cristal",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 2,
+   "d": 0,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "cruzeiro",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 3,
+   "d": 3,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "cusco",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 0,
+   "d": 1,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "espn-5489",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 2,
+   "d": 2,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "estudiantes",
+   "comp": "LIB",
+   "stage": "F",
+   "w": 4,
+   "d": 7,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "flamengo",
+   "comp": "LIB",
+   "stage": "SF",
+   "w": 7,
+   "d": 5,
+   "l": 0,
+   "out": true
+  },
+  {
+   "club": "fluminense",
+   "comp": "LIB",
+   "stage": "SF",
+   "w": 4,
+   "d": 4,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "idv",
+   "comp": "LIB",
+   "stage": "QF",
+   "w": 6,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "indriv",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 5,
+   "d": 3,
+   "l": 0,
+   "out": true
+  },
+  {
+   "club": "junior",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 1,
+   "d": 1,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "laguaira",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 0,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "lanus",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 3,
+   "d": 0,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "ldu",
+   "comp": "LIB",
+   "stage": "QF",
+   "w": 5,
+   "d": 2,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "libertad",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 0,
+   "d": 0,
+   "l": 6,
+   "out": true
+  },
+  {
+   "club": "medellin",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 2,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "mirassol",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 4,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "nacional",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 2,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "palmeiras",
+   "comp": "LIB",
+   "stage": "W",
+   "w": 7,
+   "d": 3,
+   "l": 3,
+   "out": false
+  },
+  {
+   "club": "penarol",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 0,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "platense",
+   "comp": "LIB",
+   "stage": "QF",
+   "w": 4,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "santafe",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 2,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "ucatolica",
+   "comp": "LIB",
+   "stage": "R16",
+   "w": 4,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "ucv",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 3,
+   "d": 0,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "universitario",
+   "comp": "LIB",
+   "stage": "G",
+   "w": 1,
+   "d": 3,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "atleticomg",
+   "comp": "SUD",
+   "stage": "F",
+   "w": 6,
+   "d": 2,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "boca",
+   "comp": "SUD",
+   "stage": "W",
+   "w": 6,
+   "d": 1,
+   "l": 2,
+   "out": false
+  },
+  {
+   "club": "bolivar",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 2,
+   "d": 1,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "botafogo",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 6,
+   "d": 1,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "carabobo",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 3,
+   "d": 0,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "cienciano",
+   "comp": "SUD",
+   "stage": "QF",
+   "w": 5,
+   "d": 2,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "cristal",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 0,
+   "d": 1,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "espn-10060",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 0,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-17702",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 1,
+   "d": 2,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-18",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 1,
+   "d": 4,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "espn-18439",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 2,
+   "d": 5,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "espn-18995",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 2,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-19002",
+   "comp": "SUD",
+   "stage": "SF",
+   "w": 8,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-20889",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 0,
+   "d": 0,
+   "l": 6,
+   "out": true
+  },
+  {
+   "club": "espn-22517",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 1,
+   "d": 5,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "espn-2674",
+   "comp": "SUD",
+   "stage": "QF",
+   "w": 5,
+   "d": 5,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "espn-3454",
+   "comp": "SUD",
+   "stage": "SF",
+   "w": 7,
+   "d": 4,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-4138",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 2,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-4422",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 0,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-4811",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 2,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-4812",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 1,
+   "d": 3,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "espn-5267",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 0,
+   "d": 2,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "espn-5484",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 2,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "espn-6047",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 0,
+   "d": 1,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "espn-6072",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 4,
+   "d": 1,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-6079",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 4,
+   "d": 3,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "espn-7767",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 3,
+   "d": 3,
+   "l": 4,
+   "out": true
+  },
+  {
+   "club": "espn-8109",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 2,
+   "d": 3,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "espn-8416",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 1,
+   "d": 4,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "espn-9999",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 1,
+   "d": 0,
+   "l": 5,
+   "out": true
+  },
+  {
+   "club": "gremio",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 3,
+   "d": 2,
+   "l": 3,
+   "out": true
+  },
+  {
+   "club": "lanus",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 1,
+   "d": 0,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "medellin",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 0,
+   "d": 1,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "nacional",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 1,
+   "d": 0,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "olimpia",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 4,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "racing",
+   "comp": "SUD",
+   "stage": "G",
+   "w": 2,
+   "d": 2,
+   "l": 2,
+   "out": true
+  },
+  {
+   "club": "river",
+   "comp": "SUD",
+   "stage": "R16",
+   "w": 4,
+   "d": 4,
+   "l": 0,
+   "out": true
+  },
+  {
+   "club": "santafe",
+   "comp": "SUD",
+   "stage": "QF",
+   "w": 2,
+   "d": 3,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "saopaulo",
+   "comp": "SUD",
+   "stage": "QF",
+   "w": 4,
+   "d": 5,
+   "l": 1,
+   "out": true
+  },
+  {
+   "club": "ucv",
+   "comp": "SUD",
+   "stage": "KPO",
+   "w": 0,
+   "d": 0,
+   "l": 2,
+   "out": true
+  }
+ ],
+ "ticker": [
+  {
+   "id": "401912519",
+   "comp": "LIB",
+   "date": "2026-11-28T20:00Z",
+   "stage": "F",
+   "state": "post",
+   "clock": "90'+8'",
+   "detail": "FT",
+   "home": {
+    "club": "palmeiras",
+    "name": "Palmeiras",
+    "score": 1
+   },
+   "away": {
+    "club": "estudiantes",
+    "name": "Estudiantes de La Plata",
+    "score": 0
+   }
+  },
+  {
+   "id": "401913961",
+   "comp": "SUD",
+   "date": "2026-11-21T22:30Z",
+   "stage": "F",
+   "state": "post",
+   "clock": "90'+6'",
+   "detail": "FT",
+   "home": {
+    "club": "atleticomg",
+    "name": "Atlético-MG",
+    "score": 0
+   },
+   "away": {
+    "club": "boca",
+    "name": "Boca Juniors",
+    "score": 2
+   }
+  },
+  {
+   "id": "401912521",
+   "comp": "LIB",
+   "date": "2026-10-23T00:30Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "95'",
+   "detail": "FT-Pens",
+   "home": {
+    "club": "flamengo",
+    "name": "Flamengo",
+    "score": 0
+   },
+   "away": {
+    "club": "estudiantes",
+    "name": "Estudiantes de La Plata",
+    "score": 0
+   }
+  },
+  {
+   "id": "401912520",
+   "comp": "LIB",
+   "date": "2026-10-22T00:30Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "95'",
+   "detail": "FT-Pens",
+   "home": {
+    "club": "palmeiras",
+    "name": "Palmeiras",
+    "score": 0
+   },
+   "away": {
+    "club": "fluminense",
+    "name": "Fluminense",
+    "score": 1
+   }
+  },
+  {
+   "id": "401913956",
+   "comp": "SUD",
+   "date": "2026-10-21T22:00Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "90'+6'",
+   "detail": "FT",
+   "home": {
+    "club": "espn-19002",
+    "name": "Montevideo City Torque",
+    "score": 2
+   },
+   "away": {
+    "club": "atleticomg",
+    "name": "Atlético-MG",
+    "score": 0
+   }
+  },
+  {
+   "id": "401913957",
+   "comp": "SUD",
+   "date": "2026-10-21T00:30Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "90'+7'",
+   "detail": "FT",
+   "home": {
+    "club": "espn-3454",
+    "name": "Vasco da Gama",
+    "score": 1
+   },
+   "away": {
+    "club": "boca",
+    "name": "Boca Juniors",
+    "score": 3
+   }
+  },
+  {
+   "id": "401912523",
+   "comp": "LIB",
+   "date": "2026-10-16T00:30Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "90'+5'",
+   "detail": "FT",
+   "home": {
+    "club": "estudiantes",
+    "name": "Estudiantes de La Plata",
+    "score": 0
+   },
+   "away": {
+    "club": "flamengo",
+    "name": "Flamengo",
+    "score": 0
+   }
+  },
+  {
+   "id": "401912522",
+   "comp": "LIB",
+   "date": "2026-10-15T00:30Z",
+   "stage": "SF",
+   "state": "post",
+   "clock": "90'+7'",
+   "detail": "FT",
+   "home": {
+    "club": "fluminense",
+    "name": "Fluminense",
+    "score": 1
+   },
+   "away": {
+    "club": "palmeiras",
+    "name": "Palmeiras",
+    "score": 2
+   }
+  }
+ ],
  "nextKickoff": null,
  "liveCount": 0,
  "unknownTeams": {}
