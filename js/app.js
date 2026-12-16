@@ -126,11 +126,11 @@
         <td class="club">${clubCell(r.club, r.name)}${stale}${r.note ? `<span class="note" title="${esc(r.note)}">ⓘ</span>` : ""}</td>
         <td>${ctry(r.country)}</td>
         <td class="num pts">${r.total}</td>
+        <td class="num maxcol">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         ${yearCell(2025)}
         ${yearCell(2026)}
         <td class="num">${r.cur ? `<span class="plus">+${r.cur}</span>` : `<span class="zero">0</span>`}</td>
         <td>${libCell(r)}</td>
-        <td class="num">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         <td class="num">${r.gap != null ? (r.gap > 0 ? "−" + r.gap : r.gap === 0 ? "empate" : "+" + -r.gap) : ""}</td>
         <td>${status}</td>
       </tr>`;
