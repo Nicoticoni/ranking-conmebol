@@ -117,8 +117,8 @@
       if (r.status === "champion") status = `<span class="badge champion">Campeón ${r.champYear}</span>`;
       else if (r.status === "slot") status = `<span class="badge slot">Cupo por ranking</span>`;
       else if (r.status === "blocked") status = `<span class="badge blocked" title="El país ya tiene ${cfg.maxPerCountry} clubes clasificados">Límite por país</span>`;
-      else if (r.canCatch) status = `<span class="badge catch">Todavía puede alcanzar</span>`;
-      else status = `<span class="badge out">Afuera</span>`;
+      else if (r.canCatch) status = `<span class="badge catch" title="Puede alcanzar los cupos con la Libertadores 2027">En carrera</span>`;
+      else status = `<span class="badge catch" title="No alcanza con la Libertadores 2027, pero puede llegar si clasifica a la Libertadores 2028">En carrera</span>`;
       const cls = [r.status, byRank && lastSlot && r === lastSlot ? "cutline" : ""].join(" ");
       return `<tr class="${cls}">
         <td class="num">${r.rank}</td>
