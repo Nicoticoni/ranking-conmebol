@@ -31,10 +31,10 @@ window.CWC_CONFIG = {
 window.CWC_PRESS = [
   { club: "palmeiras",   pts: 85, src: "eu" },
   { club: "flamengo",    pts: 80, src: "r3" },
-  { club: "estudiantes", pts: 62, src: "r3", note: "Juega la Sudamericana 2027: no suma puntos ese año" },
+  { club: "estudiantes", pts: 62, src: "r3" },
   { club: "ldu",         pts: 61, src: "r3" },
   { club: "idv",         pts: 40, src: "r3" },
-  { club: "racing",      pts: 35, src: "r3", note: "No juega la Libertadores 2027" },
+  { club: "racing",      pts: 35, src: "r3" },
   { club: "cerro",       pts: 34, src: "r3" },
   { club: "fluminense",  pts: 28, src: "s365" },
   { club: "penarol",     pts: 26, src: "s365" },
