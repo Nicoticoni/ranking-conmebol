@@ -6,17 +6,22 @@
 
   const played = (e) => (e.w || 0) + (e.d || 0) + (e.l || 0);
   const stageIdx = (e) => Math.max(0, STAGES.indexOf(e.stage || "G"));
+  // Rounds advanced that earn points: G->R16->QF->SF->F. Winning the final adds the match points
+  // only, not another +3: that reproduces FIFA's official 2021-2024 CONMEBOL table for the 2025 CWC
+  // (Flamengo and Palmeiras 45 competition points each, with a title apiece).
+  const MAX_ADV = STAGES.indexOf("F");
+  const advIdx = (e) => Math.min(stageIdx(e), MAX_ADV);
 
   // ---- Club World Cup 2029 pathway -------------------------------------------------
   function cwcEntryPoints(e, P) {
     if (e.comp !== "LIB") return 0;
-    return P.participation + (e.w || 0) * P.win + (e.d || 0) * P.draw + stageIdx(e) * P.advance;
+    return P.participation + (e.w || 0) * P.win + (e.d || 0) * P.draw + advIdx(e) * P.advance;
   }
 
   function cwcEntryMaxExtra(e, P) {
     if (e.comp !== "LIB" || e.out || e.stage === "W") return 0;
     const gamesLeft = Math.max(0, TOTAL_GAMES - played(e));
-    const advancesLeft = STAGES.length - 1 - stageIdx(e);
+    const advancesLeft = MAX_ADV - advIdx(e);
     return gamesLeft * P.win + advancesLeft * P.advance;
   }
 
@@ -80,7 +85,7 @@
       if (r.libState === "tbd") r.libEntryStage = lib.pending[r.club];
       if (r.libState === "q" || r.libState === "tbd") {
         // Not started yet: best case is the title from the group stage on
-        r.maxExtra = P.participation + 13 * P.win + 5 * P.advance;
+        r.maxExtra = P.participation + 13 * P.win + MAX_ADV * P.advance;
         r.max = r.total + r.maxExtra;
       }
     });

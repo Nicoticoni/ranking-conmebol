@@ -1,11 +1,13 @@
 // Points per year for the CONMEBOL ranking to the Club World Cup 2029, calculated from
 // ESPN's Libertadores results with the rules in data-cwc.js (CWC_CONFIG.points).
 // stage = furthest stage reached (G, R16, QF, SF, F, W = champion); w/d/l from the group stage on.
+// Matches awarded by CONMEBOL count with the awarded result: Colo-Colo 0-3 Fortaleza (2025, suspended
+// on 10-abr-2025, ruled 30-abr-2025), which ESPN does not list.
 // When a season ends, add it here and move CWC_CONFIG.currentYear / LIVE_CONFIG.season on.
 window.CWC_HISTORY = {
   2025: {
     palmeiras: { pts: 46, stage: "F", w: 10, d: 1, l: 2 },
-    flamengo: { pts: 45, stage: "W", w: 8, d: 3, l: 2 },
+    flamengo: { pts: 42, stage: "W", w: 8, d: 3, l: 2 },
     ldu: { pts: 35, stage: "SF", w: 7, d: 2, l: 3 },
     racing: { pts: 35, stage: "SF", w: 7, d: 2, l: 3 },
     estudiantes: { pts: 28, stage: "QF", w: 6, d: 1, l: 3 },
@@ -20,7 +22,7 @@ window.CWC_HISTORY = {
     universitario: { pts: 15, stage: "R16", w: 2, d: 3, l: 3 },
     ccordoba: { pts: 14, stage: "G", w: 3, d: 2, l: 1 },
     cerro: { pts: 14, stage: "R16", w: 2, d: 2, l: 4 },
-    fortaleza: { pts: 13, stage: "R16", w: 1, d: 4, l: 3 },
+    fortaleza: { pts: 15, stage: "R16", w: 2, d: 3, l: 3 },
     udechile: { pts: 13, stage: "G", w: 3, d: 1, l: 2 },
     idv: { pts: 11, stage: "G", w: 2, d: 2, l: 2 },
     bahia: { pts: 10, stage: "G", w: 2, d: 1, l: 3 },
@@ -28,7 +30,7 @@ window.CWC_HISTORY = {
     bolivar: { pts: 9, stage: "G", w: 2, d: 0, l: 4 },
     bucaramanga: { pts: 9, stage: "G", w: 1, d: 3, l: 2 },
     bulobulo: { pts: 9, stage: "G", w: 2, d: 0, l: 4 },
-    colocolo: { pts: 9, stage: "G", w: 1, d: 3, l: 2 },
+    colocolo: { pts: 8, stage: "G", w: 1, d: 2, l: 3 },
     alianza: { pts: 8, stage: "G", w: 1, d: 2, l: 3 },
     olimpia: { pts: 8, stage: "G", w: 1, d: 2, l: 3 },
     barcelona: { pts: 7, stage: "G", w: 1, d: 1, l: 4 },
@@ -38,7 +40,7 @@ window.CWC_HISTORY = {
     tachira: { pts: 3, stage: "G", w: 0, d: 0, l: 6 },
   },
   2026: {
-    palmeiras: { pts: 42, stage: "W", w: 7, d: 3, l: 3 },
+    palmeiras: { pts: 39, stage: "W", w: 7, d: 3, l: 3 },
     flamengo: { pts: 38, stage: "SF", w: 7, d: 5, l: 0 },
     estudiantes: { pts: 34, stage: "F", w: 4, d: 7, l: 2 },
     idv: { pts: 29, stage: "QF", w: 6, d: 2, l: 2 },
