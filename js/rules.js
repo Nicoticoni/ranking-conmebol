@@ -83,16 +83,22 @@
       else if (q) r.libState = libStarted && q !== "G" ? "prelimOut" : "q";
       else r.libState = lib && lib.pending && lib.pending[r.club] ? "tbd" : "no";
       if (r.libState === "tbd") r.libEntryStage = lib.pending[r.club];
+      // Direct group-stage entrants already have the participation points before a ball is kicked
+      r.preG = (r.libState === "q" && q === "G") || (r.libState === "in" && q === "G");
+      if (r.libState === "q" && q === "G") {
+        r.cur = P.participation;
+        r.total = r.base + r.cur;
+      }
       if (r.libState === "q" || r.libState === "tbd") {
         // Not started yet: best case is the title from the group stage on
-        r.maxExtra = P.participation + 13 * P.win + MAX_ADV * P.advance;
+        r.maxExtra = (r.cur ? 0 : P.participation) + 13 * P.win + MAX_ADV * P.advance;
         r.max = r.total + r.maxExtra;
       }
     });
 
     const sortFn = (k) => (a, b) => b[k] - a[k] || a.name.localeCompare(b.name);
-    // Rank before the current season (for movement arrows)
-    const pre = rows.map((r) => ({ club: r.club, v: r.base, name: r.name })).sort((a, b) => b.v - a.v || a.name.localeCompare(b.name));
+    // Rank before the current season (for movement arrows), counting the pre-awarded group-stage points
+    const pre = rows.map((r) => ({ club: r.club, v: r.base + (r.preG ? P.participation : 0), name: r.name })).sort((a, b) => b.v - a.v || a.name.localeCompare(b.name));
     assignRanks(pre, "v", "rank");
     const preRank = Object.fromEntries(pre.map((p) => [p.club, p.rank]));
 

@@ -5,9 +5,9 @@
 // CWC_PRESS keeps the 2025+2026 totals published by the press, shown for comparison
 // where they differ, plus per-club notes. Checked 16-dic-2026: every figure agrees with ours.
 // Not used, with the reason:
-//  - Rosario3 adds +3 to clubs already in the 2027 group stage (Fluminense 31, Peñarol 29,
-//    Platense 27, Rosario Central 23, Boca 13, Belgrano 3, Argentinos 3): those points only count
-//    once the 2027 group stage starts.
+//  - Rosario3 adds the +3 for the 2027 group stage into its 2025-26 totals (Fluminense 31, Peñarol 29,
+//    Platense 27, Rosario Central 23, Boca 13, Belgrano 3, Argentinos 3). We show those 3 points too,
+//    but in the 2027 column (rules.js pre-awards them to direct group-stage entrants).
 //  - 365Scores: Palmeiras 82 (pre-final figure), Flamengo 83 (counts the title as an extra round),
 //    Independiente del Valle 37 (ESPN results give 11 + 29 = 40), Olimpia 11 (did not play 2026).
 window.CWC_SOURCES = {

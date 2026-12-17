@@ -115,9 +115,6 @@
     const lastSlot = res.slotHolders[res.slotHolders.length - 1];
     const byRank = state.cwcSort.key === "rank" && state.cwcSort.asc;
     $("#cwc-table tbody").innerHTML = rows.map((r) => {
-      const src = window.CWC_SOURCES[r.src];
-      const stale = r.press != null && r.press !== r.base
-        ? `<span class="stale" title="La prensa publicó ${r.press} pts para 2025–26 (${esc(src.label)}). Acá: ${r.base}, calculado con los resultados de ESPN.">●</span>` : "";
       const yearCell = (y) => {
         const h = r.years[y];
         if (!h) return `<td class="ctr"><span class="zero">—</span></td>`;
@@ -133,12 +130,12 @@
       return `<tr class="${cls}">
         <td class="num">${r.rank}</td>
         <td class="num">${move(r.move)}</td>
-        <td class="club">${clubCell(r.club, r.name)}${stale}${r.note ? `<span class="note" title="${esc(r.note)}">ⓘ</span>` : ""}</td>
+        <td class="club">${clubCell(r.club, r.name)}${r.note ? `<span class="note" title="${esc(r.note)}">ⓘ</span>` : ""}</td>
         <td>${ctry(r.country)}</td>
         <td class="ctr pts">${r.total}</td>
         <td class="ctr maxcol">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
         ${phone.matches ? "" : yearCell(2025) + yearCell(2026)}
-        <td class="ctr">${r.cur ? `<span class="plus">+${r.cur}</span>` : ["no", "prelimOut"].includes(r.libState) ? `<span class="zero" title="No juega la Libertadores 2027">—</span>` : `<span class="zero">0</span>`}</td>
+        <td class="ctr">${r.cur ? `<span class="plus"${r.libState === "q" ? ` title="3 pts por jugar la fase de grupos de la Libertadores 2027"` : ""}>+${r.cur}</span>` : ["no", "prelimOut"].includes(r.libState) ? `<span class="zero" title="No juega la Libertadores 2027">—</span>` : `<span class="zero">0</span>`}</td>
         <td>${libCell(r)}</td>
         <td>${status}</td>
         ${phone.matches ? yearCell(2025) + yearCell(2026) : ""}
@@ -282,7 +279,7 @@
       <p class="disclaimer"><b>Sitio no oficial.</b> Ranking Sudamericano es un proyecto independiente de aficionados y no está afiliado, respaldado ni patrocinado por la CONMEBOL, la FIFA ni ningún club. Los nombres de competiciones, clubes y sus escudos pertenecen a sus respectivos dueños y se usan solo para identificarlos. Los datos pueden contener errores: verificá las publicaciones oficiales antes de tomarlos como definitivos.</p>
       <b>Fuentes.</b>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:6px">
-        <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales publicados por la prensa, para comparar:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
+        <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales de 2025 y 2026 verificados con la prensa:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
         <div>Ranking de Clubes CONMEBOL:<ul>${Object.values(window.CONMEBOL_SOURCES).map(li).join("")}</ul></div>
       </div>
       Clasificados a la Libertadores 2027: <a href="${window.LIB_2027.source.url}" target="_blank" rel="noopener">${esc(window.LIB_2027.source.label)}</a>.

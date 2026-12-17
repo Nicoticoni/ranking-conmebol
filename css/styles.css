@@ -111,7 +111,7 @@ table.rank { width: 100%; border-collapse: collapse; font-size: 13px; font-varia
 .camp.out .stg { text-decoration: line-through; color: var(--muted); }
 .camp .livetag { background: var(--live); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; animation: blink 1.4s infinite; }
 @keyframes blink { 50% { opacity: .55; } }
-.stale { color: #e09a1a; font-size: 10px; vertical-align: super; cursor: help; }
+.info p { margin: 8px 0; color: #344255; }
 .muted { color: var(--muted); }
 
 .info { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-top: 14px; }

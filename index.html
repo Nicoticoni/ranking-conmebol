@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://rankingsudamericano.com/">
   <link rel="canonical" href="https://rankingsudamericano.com/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="css/styles.css?v=20261216225945">
+  <link rel="stylesheet" href="css/styles.css?v=20261216234128">
 </head>
 <body>
   <header class="top">
@@ -74,16 +74,20 @@
         </table>
       </div>
 
-      <details class="info">
-        <summary>Cómo funciona este ranking</summary>
+      <details class="info" id="reglas">
+        <summary>Cómo se calculan los puntos</summary>
+        <p><b>Quién va al Mundial de Clubes 2029.</b> La CONMEBOL tiene <b>6 cupos</b>: los <b>4 campeones de la Libertadores</b> de 2025, 2026, 2027 y 2028, más los <b>2 mejores de este ranking</b> que no sean campeones.</p>
+        <p><b>Qué suma puntos.</b> Solo la Copa Libertadores 2025 a 2028, desde la fase de grupos:</p>
         <ul>
-          <li>La CONMEBOL tiene <b>6 cupos</b> en el Mundial de Clubes 2029: los <b>4 campeones de la Libertadores</b> de 2025 a 2028, más <b>2 cupos por este ranking</b>.</li>
-          <li>Solo cuenta la Copa Libertadores, desde la fase de grupos: <b>3 pts</b> por jugar la fase de grupos, <b>3 pts</b> por victoria, <b>1 pt</b> por empate y <b>3 pts</b> por cada fase superada hasta llegar a la final. Ganar la final suma los puntos del partido, pero no cuenta como otra fase superada: así calculó la FIFA el ranking para el Mundial de Clubes 2025. La Sudamericana no suma.</li>
-          <li>Los campeones clasifican directamente y quedan fuera de los cupos por ranking. Un país puede tener como máximo <b>2 clubes</b>, salvo que más de sus clubes sean campeones. Por eso hoy los clubes brasileños están <i>bloqueados</i>: Flamengo y Palmeiras son campeones brasileños.</li>
-          <li>Columna <b>Libertadores 2027</b>: <span class="lq lq-green">verde</span> clasificado (con la fase en la que entra), <span class="lq lq-red">rojo</span> no clasificado, <span class="lq lq-yellow">amarillo</span> todavía no se sabe. Los clubes clasificados sin puntos previos aparecen al final de la tabla.</li>
-          <li>Los resultados de 2027 se actualizan automáticamente con datos en vivo. Un partido en juego cuenta como si el marcador actual fuera el final (filas marcadas EN VIVO).</li>
-          <li>Los puntos de 2025 y 2026 se calcularon con los resultados de ESPN aplicando estas reglas, así que no son oficiales. Los partidos que la CONMEBOL dio por ganados cuentan con ese resultado (Colo-Colo 0-3 Fortaleza en 2025). Pasá el mouse sobre cada año para ver la fase alcanzada y el récord. Las filas marcadas con <span class="stale">●</span> tienen otro total en la prensa; pasá el mouse para ver la cifra publicada.</li>
+          <li><b>3 pts</b> por jugar la fase de grupos (entre directo o desde la fase previa).</li>
+          <li><b>3 pts</b> por victoria y <b>1 pt</b> por empate. Una serie definida por penales cuenta como empate en ese partido.</li>
+          <li><b>3 pts</b> por cada fase superada: a octavos, a cuartos, a semifinales y a la final. Ganar la final suma los 3 pts de la victoria, pero no cuenta como otra fase superada.</li>
+          <li>No suman las fases previas ni la Copa Sudamericana. Los partidos que la CONMEBOL dio por ganados cuentan con ese resultado (por ejemplo, Colo-Colo 0-3 Fortaleza en 2025).</li>
         </ul>
+        <p><b>Ejemplo:</b> Palmeiras, campeón 2026, ganó 7, empató 3 y perdió 3: 3 (fase de grupos) + 21 (victorias) + 3 (empates) + 12 (4 fases superadas) = <b>39 pts</b>.</p>
+        <p><b>Límite por país.</b> Un país puede tener como máximo <b>2 clubes</b> en el Mundial, salvo que tenga más campeones. Por eso hoy los clubes brasileños figuran con <i>límite por país</i>: Flamengo y Palmeiras ya ocupan los dos lugares de Brasil.</p>
+        <p><b>Columna Libertadores 2027.</b> <span class="lq lq-green">verde</span> clasificado (con la fase en la que entra), <span class="lq lq-red">rojo</span> no clasificado, <span class="lq lq-yellow">amarillo</span> todavía no se sabe. Los clubes que entran directo a la fase de grupos ya tienen sus <b>3 pts</b> en la columna 2027; los que entran por la fase previa los suman solo si llegan a la fase de grupos. <b>Máx. 2027</b> es lo máximo que puede sumar cada club si sale campeón.</p>
+        <p><b>De dónde salen los datos.</b> Son las mismas reglas que usó la FIFA para el ranking del Mundial de Clubes 2025, aplicadas a los resultados de ESPN; con ellas se reproduce exactamente aquella tabla oficial. Los puntos de 2025 y 2026 no son oficiales, pero coinciden con los publicados en la prensa. Los resultados de 2027 se actualizan solos y un partido en juego cuenta con el marcador del momento (filas EN VIVO). Pasá el mouse sobre cada año para ver la fase alcanzada y el récord.</p>
       </details>
     </section>
 
@@ -186,17 +190,17 @@
     </div>
   </aside>
 
-  <script src="js/data-clubs.js?v=20261216225945"></script>
-  <script src="js/data-cwc.js?v=20261216225945"></script>
-  <script src="js/data-cwc-history.js?v=20261216225945"></script>
-  <script src="js/data-lib2027.js?v=20261216225945"></script>
-  <script src="js/data-conmebol.js?v=20261216225945"></script>
-  <script src="js/results-2027.js?v=20261216225945"></script>
-  <script src="js/data-espn.js?v=20261216225945"></script>
-  <script src="js/espn-feed.js?v=20261216225945"></script>
-  <script src="js/media.js?v=20261216225945"></script>
-  <script src="js/rules.js?v=20261216225945"></script>
-  <script src="js/live.js?v=20261216225945"></script>
-  <script src="js/app.js?v=20261216225945"></script>
+  <script src="js/data-clubs.js?v=20261216234128"></script>
+  <script src="js/data-cwc.js?v=20261216234128"></script>
+  <script src="js/data-cwc-history.js?v=20261216234128"></script>
+  <script src="js/data-lib2027.js?v=20261216234128"></script>
+  <script src="js/data-conmebol.js?v=20261216234128"></script>
+  <script src="js/results-2027.js?v=20261216234128"></script>
+  <script src="js/data-espn.js?v=20261216234128"></script>
+  <script src="js/espn-feed.js?v=20261216234128"></script>
+  <script src="js/media.js?v=20261216234128"></script>
+  <script src="js/rules.js?v=20261216234128"></script>
+  <script src="js/live.js?v=20261216234128"></script>
+  <script src="js/app.js?v=20261216234128"></script>
 </body>
 </html>
