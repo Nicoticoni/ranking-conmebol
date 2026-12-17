@@ -71,6 +71,15 @@
   }
 
   // ---------- Club World Cup 2029 ----------
+  // On phones the 2025/2026 columns go to the far right, after Estado
+  const phone = matchMedia("(max-width: 640px)");
+  function placeYearHeaders() {
+    const tr = $("#cwc-table thead tr");
+    const y25 = tr.querySelector('[data-sort="y2025"]'), y26 = tr.querySelector('[data-sort="y2026"]');
+    if (phone.matches) tr.append(y25, y26);
+    else tr.querySelector('[data-sort="cur"]').before(y25, y26);
+  }
+
   function renderCwc() {
     const cfg = window.CWC_CONFIG;
     const res = computeCwc(cfg, window.CWC_HISTORY, window.CWC_PRESS, results(), CLUBS, window.LIB_2027);
@@ -100,6 +109,7 @@
     let rows = res.rows.filter((r) =>
       (!q || r.name.toLowerCase().includes(q)) && (!cf || r.country === cf) && (!aliveOnly || r.libState === "in" || r.libState === "q"));
     rows = sortRows(rows, state.cwcSort);
+    placeYearHeaders();
     markSorted($("#cwc-table"), state.cwcSort);
 
     const lastSlot = res.slotHolders[res.slotHolders.length - 1];
@@ -127,11 +137,11 @@
         <td>${ctry(r.country)}</td>
         <td class="ctr pts">${r.total}</td>
         <td class="ctr maxcol">${r.maxExtra ? r.max : `<span class="zero">${r.max}</span>`}</td>
-        ${yearCell(2025)}
-        ${yearCell(2026)}
+        ${phone.matches ? "" : yearCell(2025) + yearCell(2026)}
         <td class="ctr">${r.cur ? `<span class="plus">+${r.cur}</span>` : ["no", "prelimOut"].includes(r.libState) ? `<span class="zero" title="No juega la Libertadores 2027">—</span>` : `<span class="zero">0</span>`}</td>
         <td>${libCell(r)}</td>
         <td>${status}</td>
+        ${phone.matches ? yearCell(2025) + yearCell(2026) : ""}
       </tr>`;
     }).join("") || `<tr><td colspan="11" class="muted">Ningún club coincide con los filtros.</td></tr>`;
   }
@@ -309,6 +319,7 @@
     ["#cwc-search", "#cwc-country", "#cwc-alive"].forEach((s) => $(s).addEventListener("input", renderCwc));
     ["#cm-search", "#cm-country"].forEach((s) => $(s).addEventListener("input", renderConmebol));
     bindSort($("#cwc-table"), state.cwcSort, renderCwc);
+    phone.addEventListener("change", renderCwc);
     bindSort($("#cm-table"), state.cmSort, renderConmebol);
 
     initSim();
