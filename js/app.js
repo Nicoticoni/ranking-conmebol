@@ -150,7 +150,9 @@
     switch (r.libState) {
       case "in":
       case "elim": return `<span class="lq-dot lq-green" title="Clasificado"></span>${campaign(r.entry)}`;
-      case "q": return pill("green", ENTRY[r.libEntryStage] || "Clasificado", "Clasificado a la Libertadores 2027");
+      case "q": return ["S1", "S2"].includes(r.libEntryStage)
+        ? pill("yellow", ENTRY[r.libEntryStage], "Juega la fase previa: suma puntos solo si llega a la fase de grupos")
+        : pill("green", ENTRY[r.libEntryStage] || "Clasificado", "Clasificado a la fase de grupos de la Libertadores 2027");
       case "prelimOut": return pill("red", "Eliminado en fase previa");
       case "tbd": return pill("yellow", "A definir", `Puede clasificar a ${ENTRY[r.libEntryStage] || "la Libertadores 2027"} según la final de Colombia`);
       default: return pill("red", "No clasificado");
