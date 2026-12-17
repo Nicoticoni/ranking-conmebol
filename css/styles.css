@@ -225,3 +225,14 @@ code { background: #eef1f5; padding: 1px 4px; border-radius: 3px; font-size: 12p
   .rank .clubname > span { overflow: hidden; text-overflow: ellipsis; }
   .rank td.club .note { margin-left: 3px; }
 }
+
+/* Contacto */
+.contact { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; max-width: 720px; }
+.contact h2 { margin: 0 0 8px; font-size: 20px; }
+.contact p { margin: 8px 0; color: #344255; }
+.contact ul { padding-left: 18px; color: #344255; }
+.contact li { margin: 5px 0; }
+.contact-mail a { display: inline-block; font-size: 17px; font-weight: 700; color: var(--accent); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #f7f9fc; }
+.contact-mail a:hover { border-color: var(--accent); }
+.contact-mail a { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .contact { padding: 14px 16px; } .contact-mail a { font-size: 15px; } }

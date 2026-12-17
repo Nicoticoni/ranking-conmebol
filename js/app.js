@@ -295,7 +295,14 @@
       $$(".panel").forEach((p) => p.classList.toggle("active", p.id === t.dataset.tab));
       history.replaceState(null, "", "#" + t.dataset.tab);
     }));
-    if (location.hash === "#conmebol") $('.tab[data-tab="conmebol"]').click();
+    const tabFromHash = () => { const t = $(`.tab[data-tab="${location.hash.slice(1)}"]`); if (t) t.click(); };
+    tabFromHash();
+    window.addEventListener("hashchange", tabFromHash);
+    $$("[data-goto]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $(`.tab[data-tab="${a.dataset.goto}"]`).click(); scrollTo(0, 0); }));
+    // Contact address assembled in the browser so simple scrapers don't pick it up.
+    const mail = ["contacto", "rankingsudamericano.com"].join("@");
+    const cl = $("#contact-link");
+    if (cl) { cl.href = "mailto:" + mail; cl.textContent = mail; }
 
     fillCountries($("#cwc-country"), Object.values(window.CWC_HISTORY).flatMap((y) => Object.keys(y)).filter((c) => CLUBS[c]).map((c) => CLUBS[c].country));
     fillCountries($("#cm-country"), window.CONMEBOL_RANKING.map((r) => CLUBS[r.club].country));
