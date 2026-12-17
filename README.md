@@ -37,10 +37,10 @@ El **editor de resultados** de la página permite probar escenarios hipotéticos
 - **Modo de prueba:** abrí `?season=2026` para ver todo funcionando con la temporada 2026 completa.
 - El endpoint de ESPN no es oficial ni está documentado, así que puede cambiar sin aviso. Si pasa, la página usa el último respaldo.
 
-### Publicar en GitHub (gratis)
+### Publicación (gratis)
 
-1. Creá un repositorio **público** y subí esta carpeta. Los minutos de Actions son ilimitados en repositorios públicos.
-2. En *Settings → Pages*, elegí *Deploy from a branch*, `main`, `/ (root)`.
+1. El sitio se publica en Cloudflare (Workers con archivos estáticos) en https://rankingsudamericano.com. Cada push a `main` se despliega solo; la configuración está en `wrangler.jsonc`.
+2. El repositorio es **público**: los minutos de Actions son ilimitados en repositorios públicos y la página lee el respaldo desde raw.githubusercontent.com.
 3. En *Settings → Actions → General → Workflow permissions*, elegí *Read and write permissions* para que el workflow pueda hacer commit del respaldo.
 4. Ejecutá el workflow una vez a mano desde la pestaña Actions para comprobar que funciona.
 
@@ -52,7 +52,7 @@ Si cambiaste algo en `css/` o `js/`, ejecutá:
 python3 scripts/bump-version.py
 ```
 
-Eso le pone una versión nueva a los enlaces de `index.html`, así los navegadores no mezclan archivos viejos con nuevos (GitHub Pages los guarda en caché 10 minutos).
+Eso le pone una versión nueva a los enlaces de `index.html`, así los navegadores no mezclan archivos viejos con nuevos (CSS y JS se guardan en caché 1 día, ver `_headers`).
 
 ## Limitaciones de los datos
 

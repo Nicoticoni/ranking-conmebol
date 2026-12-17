@@ -1,0 +1,12 @@
+// Configuración de Cloudflare: sitio estático servido solo en el dominio propio.
+{
+  "name": "ranking-conmebol",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "rankingsudamericano.com", "custom_domain": true },
+    { "pattern": "www.rankingsudamericano.com", "custom_domain": true }
+  ]
+}
