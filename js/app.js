@@ -276,16 +276,9 @@
 
   // ---------- Sources ----------
   function renderSources() {
-    const li = (s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`;
     $("#sources").innerHTML = `
       <p class="disclaimer"><b>Sitio no oficial.</b> Ranking Sudamericano es un proyecto independiente de aficionados y no está afiliado, respaldado ni patrocinado por la CONMEBOL, la FIFA ni ningún club. Los nombres de competiciones, clubes y sus escudos pertenecen a sus respectivos dueños y se usan solo para identificarlos. Los datos pueden contener errores: verificá las publicaciones oficiales antes de tomarlos como definitivos.</p>
-      <b>Fuentes.</b>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:6px">
-        <div>Mundial de Clubes 2029: puntos por año calculados con los resultados de ESPN. Totales de 2025 y 2026 verificados con la prensa:<ul>${Object.values(window.CWC_SOURCES).map(li).join("")}</ul></div>
-        <div>Ranking de Clubes CONMEBOL:<ul>${Object.values(window.CONMEBOL_SOURCES).map(li).join("")}</ul></div>
-      </div>
-      Clasificados a la Libertadores 2027: <a href="${window.LIB_2027.source.url}" target="_blank" rel="noopener">${esc(window.LIB_2027.source.label)}</a>.
-      Resultados en vivo: marcador público de ESPN (no oficial). Copia de respaldo guardada por GitHub Actions en <code>data/results.json</code>.`;
+      <p class="srcline">Datos: resultados de ESPN · clasificados según <a href="${window.LIB_2027.source.url}" target="_blank" rel="noopener">Wikipedia</a> · ranking CONMEBOL según la prensa.</p>`;
   }
 
   function renderLive() {
