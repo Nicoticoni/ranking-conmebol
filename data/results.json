@@ -1,163 +1,163 @@
 {
  "season": 2027,
  "source": "espn",
- "fetchedAt": "2026-12-18T19:34:07.942Z",
+ "fetchedAt": "2026-12-18T23:07:15.346Z",
  "entries": [],
  "ticker": [
   {
-   "id": "401945525",
-   "comp": "SUD",
-   "date": "2027-02-23T22:00Z",
+   "id": "401945573",
+   "comp": "LIB",
+   "date": "2027-02-03T00:30Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-6038",
-    "name": "Estudiantes de Mérida",
+    "club": "espn-6051",
+    "name": "Real Potosí",
     "score": 0
    },
    "away": {
-    "club": "espn-18995",
-    "name": "Academia Puerto Cabello",
+    "club": "melgar",
+    "name": "Melgar",
     "score": 0
    }
   },
   {
-   "id": "401945538",
-   "comp": "SUD",
-   "date": "2027-02-23T22:00Z",
+   "id": "401945572",
+   "comp": "LIB",
+   "date": "2027-02-04T00:00Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-7427",
-    "name": "Ñublense",
+    "club": "espn-22517",
+    "name": "Deportivo Recoleta",
     "score": 0
    },
    "away": {
-    "club": "espn-19195",
-    "name": "Deportes Limache",
+    "club": "espn-9283",
+    "name": "Universidad Católica (Quito)",
     "score": 0
    }
   },
   {
-   "id": "401945547",
-   "comp": "SUD",
-   "date": "2027-02-24T00:30Z",
+   "id": "401945571",
+   "comp": "LIB",
+   "date": "2027-02-05T00:30Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "medellin",
-    "name": "Independiente Medellín",
+    "club": "laguaira",
+    "name": "Deportivo La Guaira",
     "score": 0
    },
    "away": {
-    "club": "espn-2919",
-    "name": "Once Caldas",
+    "club": "nacional",
+    "name": "Nacional",
     "score": 0
    }
   },
   {
-   "id": "401945529",
-   "comp": "SUD",
-   "date": "2027-02-24T00:30Z",
+   "id": "401945570",
+   "comp": "LIB",
+   "date": "2027-02-10T00:30Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-21313",
-    "name": "Sportivo Ameliano",
+    "club": "melgar",
+    "name": "Melgar",
     "score": 0
    },
    "away": {
-    "club": "espn-7466",
-    "name": "Sportivo Trinidense",
+    "club": "espn-6051",
+    "name": "Real Potosí",
     "score": 0
    }
   },
   {
-   "id": "401945543",
-   "comp": "SUD",
-   "date": "2027-02-24T02:00Z",
+   "id": "401945590",
+   "comp": "LIB",
+   "date": "2027-02-11T00:00Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-21843",
-    "name": "Libertad (Ecuador)",
+    "club": "espn-9283",
+    "name": "Universidad Católica (Quito)",
     "score": 0
    },
    "away": {
-    "club": "ldu",
-    "name": "Liga de Quito",
+    "club": "espn-22517",
+    "name": "Deportivo Recoleta",
     "score": 0
    }
   },
   {
-   "id": "401945541",
-   "comp": "SUD",
-   "date": "2027-02-24T22:00Z",
+   "id": "401945569",
+   "comp": "LIB",
+   "date": "2027-02-12T00:30Z",
    "stage": "first-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-21403",
-    "name": "Albion FC",
+    "club": "nacional",
+    "name": "Nacional",
     "score": 0
    },
    "away": {
-    "club": "espn-9903",
-    "name": "Racing (Montevideo)",
+    "club": "laguaira",
+    "name": "Deportivo La Guaira",
     "score": 0
    }
   },
   {
-   "id": "401945528",
-   "comp": "SUD",
-   "date": "2027-02-24T22:00Z",
-   "stage": "first-stage",
+   "id": "401945589",
+   "comp": "LIB",
+   "date": "2027-02-17T00:30Z",
+   "stage": "second-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-10311",
-    "name": "Nacional Potosí",
+    "club": "espn-4129",
+    "name": "Everton CD",
     "score": 0
    },
    "away": {
-    "club": "espn-6046",
-    "name": "Aurora",
+    "club": "espn-2674",
+    "name": "Santos",
     "score": 0
    }
   },
   {
-   "id": "401945549",
-   "comp": "SUD",
-   "date": "2027-02-25T00:30Z",
-   "stage": "first-stage",
+   "id": "401945568",
+   "comp": "LIB",
+   "date": "2027-02-17T00:30Z",
+   "stage": "second-stage",
    "state": "pre",
    "clock": "0'",
    "detail": "Scheduled",
    "home": {
-    "club": "espn-7385",
-    "name": "Guaraní",
+    "club": "indriv",
+    "name": "Independiente Rivadavia",
     "score": 0
    },
    "away": {
-    "club": "cerro",
-    "name": "Cerro Porteño",
+    "club": "espn-2687",
+    "name": "The Strongest",
     "score": 0
    }
   }
  ],
- "nextKickoff": "2027-02-23T22:00Z",
+ "nextKickoff": "2027-02-03T00:30Z",
  "liveCount": 0,
  "unknownTeams": {
   "2672": "Deportivo Cali",
