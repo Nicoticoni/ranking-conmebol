@@ -1,10 +1,173 @@
 {
  "season": 2027,
  "source": "espn",
- "fetchedAt": "2026-12-16T07:24:29.134Z",
+ "fetchedAt": "2026-12-18T19:34:07.942Z",
  "entries": [],
- "ticker": [],
- "nextKickoff": null,
+ "ticker": [
+  {
+   "id": "401945525",
+   "comp": "SUD",
+   "date": "2027-02-23T22:00Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-6038",
+    "name": "Estudiantes de Mérida",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-18995",
+    "name": "Academia Puerto Cabello",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945538",
+   "comp": "SUD",
+   "date": "2027-02-23T22:00Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-7427",
+    "name": "Ñublense",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-19195",
+    "name": "Deportes Limache",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945547",
+   "comp": "SUD",
+   "date": "2027-02-24T00:30Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "medellin",
+    "name": "Independiente Medellín",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-2919",
+    "name": "Once Caldas",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945529",
+   "comp": "SUD",
+   "date": "2027-02-24T00:30Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-21313",
+    "name": "Sportivo Ameliano",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-7466",
+    "name": "Sportivo Trinidense",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945543",
+   "comp": "SUD",
+   "date": "2027-02-24T02:00Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-21843",
+    "name": "Libertad (Ecuador)",
+    "score": 0
+   },
+   "away": {
+    "club": "ldu",
+    "name": "Liga de Quito",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945541",
+   "comp": "SUD",
+   "date": "2027-02-24T22:00Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-21403",
+    "name": "Albion FC",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-9903",
+    "name": "Racing (Montevideo)",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945528",
+   "comp": "SUD",
+   "date": "2027-02-24T22:00Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-10311",
+    "name": "Nacional Potosí",
+    "score": 0
+   },
+   "away": {
+    "club": "espn-6046",
+    "name": "Aurora",
+    "score": 0
+   }
+  },
+  {
+   "id": "401945549",
+   "comp": "SUD",
+   "date": "2027-02-25T00:30Z",
+   "stage": "first-stage",
+   "state": "pre",
+   "clock": "0'",
+   "detail": "Scheduled",
+   "home": {
+    "club": "espn-7385",
+    "name": "Guaraní",
+    "score": 0
+   },
+   "away": {
+    "club": "cerro",
+    "name": "Cerro Porteño",
+    "score": 0
+   }
+  }
+ ],
+ "nextKickoff": "2027-02-23T22:00Z",
  "liveCount": 0,
- "unknownTeams": {}
+ "unknownTeams": {
+  "2672": "Deportivo Cali",
+  "2682": "Oriente Petrolero",
+  "4137": "La Serena",
+  "6038": "Estudiantes de Mérida",
+  "6762": "Portuguesa",
+  "10000": "Deportivo Maldonado",
+  "11124": "Guayaquil City FC",
+  "19195": "Deportes Limache",
+  "21403": "Albion FC"
+ }
 }
